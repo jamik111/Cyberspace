@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSpace Marketplace - Account Trading Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">CyberSpace</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="marketplace">Marketplace</button>
+                <button class="nav-btn" data-page="profile">My Profile</button>
+                <button class="nav-btn" data-page="my-bids">My Bids</button>
+                <button class="nav-btn" data-page="transactions">Transactions</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Marketplace Page -->
+    <div id="marketplace-page" class="page active">
+        <div class="container">
+            <h1>Account Marketplace</h1>
+            
+            <!-- Category Filter -->
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="social-media">Social Media</button>
+                <button class="category-btn" data-category="games">Games</button>
+                <button class="category-btn" data-category="other">Other Platforms</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search accounts...">
+            </div>
+
+            <!-- Account Listings -->
+            <div id="account-listings" class="listings-grid">
+                <!-- Accounts will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page">
+        <div class="container">
+            <h1>My Profile</h1>
+            
+            <!-- User Info -->
+            <div class="profile-header">
+                <div class="username-display">
+                    <h2 id="profile-username">User_<span id="user-id-display"></span></h2>
+                    <button class="btn-secondary" id="change-username-btn">Change Username</button>
+                </div>
+            </div>
+
+            <!-- Add Account Form -->
+            <div class="add-account-section">
+                <h3>Add Account to Profile</h3>
+                <form id="add-account-form" class="account-form">
+                    <div class="form-group">
+                        <label>Platform Name</label>
+                        <input type="text" id="platform-name" required placeholder="e.g., Instagram, Steam, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="account-category" required>
+                            <option value="">Select Category</option>
+                            <option value="social-media">Social Media</option>
+                            <option value="games">Games</option>
+                            <option value="other">Other Platforms</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Username/Handle</label>
+                        <input type="text" id="account-username" required placeholder="Account username">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="account-description" placeholder="Account details, followers, level, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Account</button>
+                </form>
+            </div>
+
+            <!-- My Accounts List -->
+            <div class="my-accounts-section">
+                <h3>My Accounts</h3>
+                <div id="my-accounts-list" class="accounts-list">
+                    <!-- Accounts will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bids Page -->
+    <div id="my-bids-page" class="page">
+        <div class="container">
+            <h1>My Bids & Listings</h1>
+            
+            <div class="bids-tabs">
+                <button class="tab-btn active" data-tab="listings">My Listings</button>
+                <button class="tab-btn" data-tab="bids">My Bids</button>
+            </div>
+
+            <!-- My Listings -->
+            <div id="listings-tab" class="tab-content active">
+                <h3>Accounts I'm Selling</h3>
+                <div id="my-listings" class="listings-grid">
+                    <!-- Listings will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- My Bids -->
+            <div id="bids-tab" class="tab-content">
+                <h3>Accounts I'm Bidding On</h3>
+                <div id="my-bids-list" class="listings-grid">
+                    <!-- Bids will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transactions Page -->
+    <div id="transactions-page" class="page">
+        <div class="container">
+            <h1>Transactions</h1>
+            <div id="transactions-list" class="transactions-list">
+                <!-- Transactions will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Detail Modal -->
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Account details and bid form -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="modal">
+        <div class="modal-content chat-modal">
+            <span class="close-modal">&times;</span>
+            <div class="chat-header">
+                <h3 id="chat-title">Chat</h3>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will be dynamically loaded here -->
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-message-btn" class="btn-primary">Send</button>
+            </div>
+            <div id="transaction-actions" class="transaction-actions">
+                <!-- Transaction buttons will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Username Modal -->
+    <div id="username-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Set Username</h3>
+            <input type="text" id="username-input" placeholder="Enter username">
+            <button id="save-username-btn" class="btn-primary">Save</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
